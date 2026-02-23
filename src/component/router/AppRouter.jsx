@@ -6,6 +6,8 @@ import { UserNavbar } from '../user/UserNavbar'
 import { AdminSidebar } from '../admin/AdminSidebar'
 import { UserDetail } from '../user/UserDetail'
 import { AdminDetail } from '../admin/AdminDetail'
+import { UseEffectDemo } from '../user/UseEffectDemo'
+import { GetApiDemo } from '../user/GetApiDemo'
 
 const router =createBrowserRouter([
     {
@@ -20,7 +22,9 @@ const router =createBrowserRouter([
         path:"/user",
         element:<UserNavbar/>,
         children:[
-        {path:"userdetail" , element:<UserDetail/>}
+        {path:"userdetail" , element:<UserDetail/>},
+        {path:"count" , element:<UseEffectDemo/>},
+        {path:"getapi" , element:<GetApiDemo/>}
         ]
     },
     {

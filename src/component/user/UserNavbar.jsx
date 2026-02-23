@@ -18,13 +18,15 @@ export const UserNavbar = () => {
           <Link to="/" className="hover:text-blue-600 transition">
             Home
           </Link>
-
-          <Link to="/profile" className="hover:text-blue-600 transition">
-            Profile
+          <Link to="/user/count" className="hover:text-blue-600 transition">
+            Count
           </Link>
 
           <Link to="/login" className="hover:text-blue-600 transition">
             Login
+          </Link>
+          <Link to="/user/getapi" className="hover:text-blue-600 transition">
+            Get Api
           </Link>
         </div>
       </nav>
