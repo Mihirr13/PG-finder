@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/set-state-in-effect */
 import axios from "axios";
 import React, { useEffect, useState } from "react";
+import { toast } from "react-toastify";
 
 export const GetApiDemo = () => {
   const [users, setusers] = useState([]);
@@ -10,6 +11,16 @@ export const GetApiDemo = () => {
     console.log("response", res);
     setusers(res.data.data);
   };
+  const deleteUser = async (id) => {
+    const res = await axios.delete(
+      `https://node5.onrender.com/user/user/${id}`,
+    );
+    console.log(res);
+    if (res.status == 204) {
+      toast.success("User deleted sucessfully");
+      getUsers();
+    }
+  };
 
   useEffect(() => {
     getUsers();
@@ -17,7 +28,10 @@ export const GetApiDemo = () => {
 
   return (
     <div className="p-6 bg-slate-100 min-h-screen">
-      <h1 className="text-2xl font-bold mb-6 text-slate-800" style={{textAlign:"center"}}>
+      <h1
+        className="text-2xl font-bold mb-6 text-slate-800"
+        style={{ textAlign: "center" }}
+      >
         User Details
       </h1>
 
@@ -28,6 +42,7 @@ export const GetApiDemo = () => {
               <th className="px-6 py-3 text-sm font-semibold">Name</th>
               <th className="px-6 py-3 text-sm font-semibold">Email</th>
               <th className="px-6 py-3 text-sm font-semibold">Age</th>
+              <th className="px-6 py-3 text-sm font-semibold">Action</th>
             </tr>
           </thead>
 
@@ -41,6 +56,15 @@ export const GetApiDemo = () => {
                   <td className="px-6 py-3">{user.name}</td>
                   <td className="px-6 py-3">{user.email}</td>
                   <td className="px-6 py-3">{user.age}</td>
+                  <td lassName="px-6 py-3">
+                    <button
+                      onClick={() => {
+                        deleteUser(user._id);
+                      }}
+                    >
+                      Delete
+                    </button>
+                  </td>
                 </tr>
               );
             })}
